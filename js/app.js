@@ -30,6 +30,9 @@
       about_p: "Founded by Abdelrahman Mohamed, New Brand Digital Marketing partners with ambitious businesses across Egypt, Saudi Arabia, UAE, Qatar, Kuwait, and Oman to build high-converting identities, social content, and AI-powered ad campaigns.",
       founder_link: "Founder Portfolio",
       contact_eye: "LET'S TALK", contact_title: "Ready to launch your next campaign?",
+      clients_eye: "TRUSTED BY BRANDS ACROSS EGYPT & GCC",
+      quote_sub: "Send a quick brief and it opens directly on WhatsApp ready to chat.",
+      q_name: "Your Name", q_brief: "Tell us briefly about your project...", q_send: "Send via WhatsApp",
       faq_eye: "FAQ", faq_title: "Common Questions",
       f1_q: "How quickly can we launch a campaign?", f1_a: "Once we align on your offer and brand guidelines, initial creative concepts and ad sets are ready within 3 to 5 business days.",
       f2_q: "Do you work with clients outside Egypt?", f2_a: "Yes — we actively serve brands across Egypt, Saudi Arabia, UAE, Qatar, Kuwait, and Oman remotely with dedicated creative workflows.",
@@ -66,6 +69,9 @@
       about_p: "بقيادة عبدالرحمن محمد، تتعاون وكالة New Brand Digital Marketing مع الشركات الطموحة في مصر والسعودية والإمارات وقطر والكويت وعمان لبناء هويات بصرية وحملات إعلانية مدعومة بالذكاء الاصطناعي.",
       founder_link: "بورتفوليو المؤسس",
       contact_eye: "خلينا نتكلم", contact_title: "جاهز نطلق حملتك الجاية مع بعض؟",
+      clients_eye: "عملاء يثقون بنا في مصر والخليج",
+      quote_sub: "اكتب تفاصيل مشروعك باختصار وهتتبعت مباشرة ومرتبة على واتساب.",
+      q_name: "الاسم", q_brief: "احكي لنا باختصار عن مشروعك...", q_send: "إرسال عبر واتساب",
       faq_eye: "أسئلة شائعة", faq_title: "إجابات سريعة",
       f1_q: "إمتى نقدر نبدأ إطلاق الحملة؟", f1_a: "بمجرد الاتفاق على العرض والهوية البصرية، بتكون التصورات المبدئية ومجموعات الإعلانات جاهزة خلال 3 إلى 5 أيام عمل.",
       f2_q: "هل بتشتغلوا مع عملاء خارج مصر؟", f2_a: "أيوه — بنشتغل مع براندات في مصر والسعودية والإمارات وقطر والكويت وعمان عن بُعد بمتابعة منظمة وسريعة.",
@@ -89,6 +95,10 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.dataset.i18n;
       if (dict[k]) el.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+      const k = el.dataset.i18nPh;
+      if (dict[k]) el.placeholder = dict[k];
     });
     if (voiceAudio && !voiceAudio.paused) {
       voiceLabel.textContent = dict.voice_stop;
@@ -163,15 +173,52 @@
     document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => el.classList.add("is-visible"));
   }, 2500);
 
-  // Lightbox
+  // Upgraded Lightbox with Next / Prev arrows, keyboard & swipe
   const dlg = document.getElementById("lightbox");
   const img = document.getElementById("lightbox-img");
-  function openLightbox(src) {
-    img.src = src;
+  const lbPrev = document.getElementById("lb-prev");
+  const lbNext = document.getElementById("lb-next");
+  const lbCounter = document.getElementById("lb-counter");
+  let lbList = [];
+  let lbIdx = 0;
+
+  function renderLb() {
+    img.src = lbList[lbIdx];
+    const multi = lbList.length > 1;
+    lbPrev.classList.toggle("is-hidden", !multi);
+    lbNext.classList.toggle("is-hidden", !multi);
+    lbCounter.textContent = multi ? `${lbIdx + 1} / ${lbList.length}` : "";
+  }
+  function openLightbox(src, list) {
+    lbList = Array.isArray(list) && list.length ? list : [src];
+    lbIdx = Math.max(0, lbList.indexOf(src));
+    renderLb();
     dlg.showModal();
   }
+  function stepLb(dir) {
+    if (lbList.length < 2) return;
+    lbIdx = (lbIdx + dir + lbList.length) % lbList.length;
+    renderLb();
+  }
+  lbPrev.addEventListener("click", (e) => { e.stopPropagation(); stepLb(-1); });
+  lbNext.addEventListener("click", (e) => { e.stopPropagation(); stepLb(1); });
+  window.addEventListener("keydown", (e) => {
+    if (!dlg.open) return;
+    if (e.key === "ArrowRight") stepLb(1);
+    if (e.key === "ArrowLeft") stepLb(-1);
+  });
+  let lbTouchX = null;
+  dlg.addEventListener("touchstart", (e) => { lbTouchX = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener("touchend", (e) => {
+    if (lbTouchX === null) return;
+    const dx = e.changedTouches[0].clientX - lbTouchX;
+    if (Math.abs(dx) > 45) stepLb(dx < 0 ? 1 : -1);
+    lbTouchX = null;
+  }, { passive: true });
+
+  const workList = Array.from(document.querySelectorAll("[data-lightbox]")).map((b) => b.dataset.lightbox);
   document.querySelectorAll("[data-lightbox]").forEach((btn) => {
-    btn.addEventListener("click", () => openLightbox(btn.dataset.lightbox));
+    btn.addEventListener("click", () => openLightbox(btn.dataset.lightbox, workList));
   });
 
   // Social Media Designs & Logos with REAL inner galleries (from drboda3.github.io)
@@ -247,7 +294,7 @@
       const cls = p.mode === "strip" ? "pm-strips" : "pm-grid";
       pmBody.innerHTML = `<div class="${cls}">${p.gallery.map((u, i) => `<img src="${u}" alt="${p.title} ${i + 1}" loading="lazy" />`).join("")}</div>`;
       pmBody.querySelectorAll("img").forEach((el) => {
-        el.addEventListener("click", () => openLightbox(el.src));
+        el.addEventListener("click", () => openLightbox(el.src, p.gallery));
       });
     } else {
       const extra = p.behanceUrl
@@ -438,6 +485,100 @@
   mountCoverflowDeck("logos-deck", LOGO_PROJECTS);
   document.getElementById("lightbox-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+  // Scroll Progress Bar
+  const progressBar = document.getElementById("scroll-progress");
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar && h > 0) progressBar.style.width = `${Math.min(100, (window.scrollY / h) * 100)}%`;
+  }, { passive: true });
+
+  // Mobile Hamburger Menu Drawer
+  const menuBtn = document.getElementById("nb-menu-btn");
+  const mobileDrawer = document.getElementById("nb-mobile-drawer");
+  if (menuBtn && mobileDrawer) {
+    menuBtn.addEventListener("click", () => {
+      const open = mobileDrawer.classList.toggle("is-open");
+      menuBtn.classList.toggle("is-open", open);
+      mobileDrawer.setAttribute("aria-hidden", String(!open));
+    });
+    mobileDrawer.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => {
+        mobileDrawer.classList.remove("is-open");
+        menuBtn.classList.remove("is-open");
+        mobileDrawer.setAttribute("aria-hidden", "true");
+      });
+    });
+  }
+
+  // Animated Count-Up for Stats
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = Number(el.dataset.count);
+      const suffix = el.dataset.suffix || "";
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 18));
+      const iv = setInterval(() => {
+        cur = Math.min(target, cur + step);
+        el.textContent = `${cur}${suffix}`;
+        if (cur >= target) clearInterval(iv);
+      }, 45);
+      countIO.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll("[data-count]").forEach((el) => countIO.observe(el));
+
+  // Stylized Circular Play Overlay on Reels
+  document.querySelectorAll(".reel-box").forEach((box) => {
+    const vid = box.querySelector("video");
+    if (!vid) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "reel-play-overlay";
+    btn.setAttribute("aria-label", "Play video");
+    btn.innerHTML = "<span>▶</span>";
+    box.appendChild(btn);
+    btn.addEventListener("click", () => { vid.play().catch(() => {}); });
+    vid.addEventListener("play", () => btn.classList.add("is-hidden"));
+    vid.addEventListener("pause", () => btn.classList.remove("is-hidden"));
+    vid.addEventListener("ended", () => btn.classList.remove("is-hidden"));
+  });
+
+  // Quick Quote WhatsApp Form
+  const quoteForm = document.getElementById("quote-form");
+  if (quoteForm) {
+    quoteForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("q-name").value.trim();
+      const service = document.getElementById("q-service").value;
+      const brief = document.getElementById("q-brief").value.trim();
+      const msg = `Hello New Brand!%0AName: ${encodeURIComponent(name)}%0AService: ${encodeURIComponent(service)}${brief ? `%0ABrief: ${encodeURIComponent(brief)}` : ""}`;
+      window.open(`https://wa.me/201096648048?text=${msg}`, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  // Custom Desktop Cursor Pill ("VIEW" / "PLAY")
+  const cursor = document.getElementById("custom-cursor");
+  if (cursor && window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
+    const cLabel = cursor.querySelector("span");
+    window.addEventListener("pointermove", (e) => {
+      cursor.style.left = `${e.clientX}px`;
+      cursor.style.top = `${e.clientY}px`;
+      const overReel = e.target.closest(".reel-box");
+      const overView = e.target.closest(".work-card, .nb-deck-card.is-active");
+      if (overReel) {
+        cLabel.textContent = "PLAY";
+        cursor.classList.add("is-active");
+      } else if (overView) {
+        cLabel.textContent = "VIEW";
+        cursor.classList.add("is-active");
+      } else {
+        cursor.classList.remove("is-active");
+      }
+    });
+  }
 
   // PWA Service Worker & Install App Prompt
   if ("serviceWorker" in navigator) {
