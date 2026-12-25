@@ -26,6 +26,10 @@
       about_p: "Founded by Abdelrahman Mohamed, New Brand Digital Marketing partners with ambitious businesses across Egypt, Saudi Arabia, UAE, Qatar, Kuwait, and Oman to build high-converting identities, social content, and AI-powered ad campaigns.",
       founder_link: "Founder Portfolio",
       contact_eye: "LET'S TALK", contact_title: "Ready to launch your next campaign?",
+      faq_eye: "FAQ", faq_title: "Common Questions",
+      f1_q: "How quickly can we launch a campaign?", f1_a: "Once we align on your offer and brand guidelines, initial creative concepts and ad sets are ready within 3 to 5 business days.",
+      f2_q: "Do you work with clients outside Egypt?", f2_a: "Yes — we actively serve brands across Egypt, Saudi Arabia, UAE, Qatar, Kuwait, and Oman remotely with dedicated creative workflows.",
+      f3_q: "What is included in AI Creative Direction?", f3_a: "AI-generated product scenes, high-impact visual campaigns, retouching, and vertical reels produced faster and at studio quality.",
       back_top: "Back to Top ↑"
     },
     ar: {
@@ -54,6 +58,10 @@
       about_p: "بقيادة عبدالرحمن محمد، تتعاون وكالة New Brand Digital Marketing مع الشركات الطموحة في مصر والسعودية والإمارات وقطر والكويت وعمان لبناء هويات بصرية وحملات إعلانية مدعومة بالذكاء الاصطناعي.",
       founder_link: "بورتفوليو المؤسس",
       contact_eye: "خلينا نتكلم", contact_title: "جاهز نطلق حملتك الجاية مع بعض؟",
+      faq_eye: "أسئلة شائعة", faq_title: "إجابات سريعة",
+      f1_q: "إمتى نقدر نبدأ إطلاق الحملة؟", f1_a: "بمجرد الاتفاق على العرض والهوية البصرية، بتكون التصورات المبدئية ومجموعات الإعلانات جاهزة خلال 3 إلى 5 أيام عمل.",
+      f2_q: "هل بتشتغلوا مع عملاء خارج مصر؟", f2_a: "أيوه — بنشتغل مع براندات في مصر والسعودية والإمارات وقطر والكويت وعمان عن بُعد بمتابعة منظمة وسريعة.",
+      f3_q: "إيه اللي بيشمله الإخراج الإبداعي بالـ AI؟", f3_a: "مشاهد منتجات احترافية بالذكاء الاصطناعي، حملات بصرية، ريتاتشينج، وريلز سريعة بجودة استوديو.",
       back_top: "الرجوع للأعلى ↑"
     }
   };
