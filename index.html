@@ -4,13 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>New Brand — Digital Marketing Agency</title>
-  <link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png" />
-  <link rel="apple-touch-icon" sizes="256x256" href="assets/favicon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#007ec6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="New Brand" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/icon-512.png" />
   <meta name="description" content="New Brand Digital Marketing — AI Creative Direction, High-ROAS Campaigns, Brand Identity &amp; Social Media Ads across Egypt &amp; the GCC." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Bricolage+Grotesque:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
 </head>
 <body>
   <!-- Sticky Hide/Show Glass Navbar -->
@@ -91,6 +98,10 @@
               <span data-i18n="cta_talk">Let&rsquo;s talk</span>
               <span class="arr">→</span>
             </a>
+            <button type="button" class="btn-wipe btn-install" id="install-app-btn">
+              <span data-i18n="cta_install">Install App</span>
+              <span aria-hidden="true">↓</span>
+            </button>
             <a href="#work" class="btn-wipe btn-ink">
               <span data-i18n="cta_work">See our work</span>
             </a>
@@ -346,6 +357,6 @@
     <img id="lightbox-img" alt="Preview" />
   </dialog>
 
-  <script src="js/app.js?v=5"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>
