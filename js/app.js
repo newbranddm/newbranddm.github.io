@@ -288,9 +288,6 @@
   pmDlg.addEventListener("click", (e) => { if (e.target === pmDlg) pmDlg.close(); });
 
   function openProjectModal(p) {
-    if (typeof window.nbTrack === "function") {
-      window.nbTrack("project_open", { project_title: p.title, category: p.tag }, "ViewContent");
-    }
     pmTag.textContent = p.tag;
     pmTitle.textContent = p.title;
     if (p.gallery && p.gallery.length) {
