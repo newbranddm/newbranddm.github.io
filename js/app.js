@@ -141,7 +141,11 @@
       }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal, .clip-reveal").forEach((el) => io.observe(el));
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // Safety fallback: never leave content hidden
+  setTimeout(() => {
+    document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => el.classList.add("is-visible"));
+  }, 2500);
 
   // Lightbox
   const dlg = document.getElementById("lightbox");
