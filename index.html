@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Bricolage+Grotesque:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=9" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
 </head>
 <body>
   <!-- Sticky Hide/Show Glass Navbar -->
@@ -372,11 +372,22 @@
     </a>
   </div>
 
+  <dialog id="project-modal" class="project-modal" aria-labelledby="pm-title">
+    <div class="pm-header">
+      <div>
+        <span class="pm-tag" id="pm-tag"></span>
+        <h3 id="pm-title"></h3>
+      </div>
+      <button type="button" class="pm-close" id="pm-close" aria-label="Close">×</button>
+    </div>
+    <div class="pm-body" id="pm-body"></div>
+  </dialog>
+
   <dialog id="lightbox" class="lightbox">
     <button type="button" class="lightbox-close" id="lightbox-close">×</button>
     <img id="lightbox-img" alt="Preview" />
   </dialog>
 
-  <script src="js/app.js?v=9"></script>
+  <script src="js/app.js?v=10"></script>
 </body>
 </html>
