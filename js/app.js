@@ -2,7 +2,9 @@
   const I18N = {
     en: {
       nav_work: "Work", nav_reels: "Reels", nav_services: "Services", nav_process: "Process", nav_about: "About",
-      cta_start: "Start a project", cta_talk: "Let's talk", cta_work: "See our work",
+      cta_start: "Start a project", cta_talk: "Let's talk", cta_work: "See our work", cta_install: "Install App",
+      install_ios: "On iPhone: tap Share then 'Add to Home Screen' to install New Brand App.",
+      install_fallback: "Open browser menu and choose 'Install app' / 'Add to Home Screen'.",
       hero_badge: "DIGITAL MARKETING AGENCY · EGYPT & GCC",
       hero_l1: "A digital marketing agency", hero_l2: "that truly adds", hero_l3: "real value!",
       hero_desc: "We combine AI Creative Direction, High-ROAS paid campaigns, distinctive Brand Identity, and scroll-stopping Social Media Ads to turn attention into measurable growth across Egypt and the GCC.",
@@ -34,7 +36,9 @@
     },
     ar: {
       nav_work: "أعمالنا", nav_reels: "الريلز", nav_services: "خدماتنا", nav_process: "آلية العمل", nav_about: "عن الشركة",
-      cta_start: "ابدأ مشروعك", cta_talk: "تواصل معنا", cta_work: "استعرض أعمالنا",
+      cta_start: "ابدأ مشروعك", cta_talk: "تواصل معنا", cta_work: "استعرض أعمالنا", cta_install: "تثبيت التطبيق",
+      install_ios: "على الآيفون: اضغط زر المشاركة (Share) ثم اختر «إضافة إلى الشاشة الرئيسية» لتثبيت تطبيق نيو براند.",
+      install_fallback: "افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
       hero_badge: "وكالة تسويق رقمي · مصر والخليج",
       hero_l1: "وكالة تسويق رقمي", hero_l2: "تضيف لك", hero_l3: "قيمة حقيقية!",
       hero_desc: "بنجمع بين الإخراج الإبداعي بالذكاء الاصطناعي، والحملات الإعلانية عالية العائد (High-ROAS)، وتصميم الهوية البصرية، وإعلانات السوشيال ميديا لتحويل الانتباه لمبيعات حقيقية في مصر والخليج.",
@@ -166,4 +170,39 @@
   });
   document.getElementById("lightbox-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+
+  // PWA Service Worker & Install App Prompt
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  const installBtn = document.getElementById("install-app-btn");
+  let deferredPrompt = null;
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  if (isStandalone && installBtn) installBtn.classList.add("is-hidden");
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  window.addEventListener("appinstalled", () => {
+    if (installBtn) installBtn.classList.add("is-hidden");
+    deferredPrompt = null;
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice.catch(() => {});
+        deferredPrompt = null;
+        return;
+      }
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      alert(isIOS ? I18N[lang].install_ios : I18N[lang].install_fallback);
+    });
+  }
 })();
