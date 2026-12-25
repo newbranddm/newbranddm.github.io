@@ -1,7 +1,9 @@
 (function () {
   const I18N = {
     en: {
-      nav_work: "Work", nav_reels: "Reels", nav_services: "Services", nav_process: "Process", nav_about: "About",
+      nav_work: "Work", nav_social: "Social Media", nav_logos: "Logos", nav_reels: "Reels", nav_services: "Services", nav_process: "Process", nav_about: "About",
+      social_eye: "SOCIAL MEDIA", social_title: "Social Media Designs",
+      logos_eye: "BRAND MARKS", logos_title: "Logos & Identity",
       cta_start: "Start a project", cta_talk: "Let's talk", cta_work: "See our work", cta_install: "Download App (APK)",
       install_ios: "On iPhone: tap Share then 'Add to Home Screen' to install New Brand App.",
       install_fallback: "Open browser menu and choose 'Install app' / 'Add to Home Screen'.",
@@ -35,7 +37,9 @@
       back_top: "Back to Top ↑"
     },
     ar: {
-      nav_work: "أعمالنا", nav_reels: "الريلز", nav_services: "خدماتنا", nav_process: "آلية العمل", nav_about: "عن الشركة",
+      nav_work: "أعمالنا", nav_social: "السوشيال ميديا", nav_logos: "اللوجوهات", nav_reels: "الريلز", nav_services: "خدماتنا", nav_process: "آلية العمل", nav_about: "عن الشركة",
+      social_eye: "السوشيال ميديا", social_title: "تصاميم السوشيال ميديا",
+      logos_eye: "الهوية البصرية", logos_title: "اللوجوهات",
       cta_start: "ابدأ مشروعك", cta_talk: "تواصل معنا", cta_work: "استعرض أعمالنا", cta_install: "تحميل التطبيق (APK)",
       install_ios: "على الآيفون: اضغط زر المشاركة (Share) ثم اختر «إضافة إلى الشاشة الرئيسية» لتثبيت تطبيق نيو براند.",
       install_fallback: "افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
@@ -162,12 +166,64 @@
   // Lightbox
   const dlg = document.getElementById("lightbox");
   const img = document.getElementById("lightbox-img");
+  function openLightbox(src) {
+    img.src = src;
+    dlg.showModal();
+  }
   document.querySelectorAll("[data-lightbox]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      img.src = btn.dataset.lightbox;
-      dlg.showModal();
-    });
+    btn.addEventListener("click", () => openLightbox(btn.dataset.lightbox));
   });
+
+  // Social Media Designs & Logos imported from drboda3.github.io
+  const SOCIAL_PROJECTS = [
+    { title: "Real Estate — Identity & Social", tag: "Real Estate", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/af2366259628159.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg" },
+    { title: "الجمعية الشرعية بالمحلة الكبرى", tag: "Social Media", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/1d9881259627877.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg" },
+    { title: "Dental Clinic — Identity & Social", tag: "Medical", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/2ba214259627525.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg" },
+    { title: "Dr. Alaa Makram Clinic", tag: "Medical", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/32819d259625545.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg" },
+    { title: "NEW BRAND — Identity & Social", tag: "Brand Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/6c68cf211817889.Y3JvcCwxNDk5LDExNzMsMCww.png" },
+    { title: "GROOVY", tag: "Social Media", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/c377bd211808943.Y3JvcCwxNDk5LDExNzMsMCww.png" },
+    { title: "Advance معمار", tag: "Real Estate", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/70fc16211811023.Y3JvcCwxNDk5LDExNzMsMCww.png" },
+    { title: "ASOL TEC", tag: "Tech & B2B", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/cddc80211806319.Y3JvcCwxNDk5LDExNzMsMCww.png" },
+    { title: "Abo Amar", tag: "Social Media", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/9d88a6212874119.Y3JvcCwxNDk5LDExNzMsMCww.jpg" },
+    { title: "مفروشات", tag: "Retail", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/3f2913212876979.Y3JvcCwxNDk5LDExNzMsMCww.jpg" },
+    { title: "Travel land", tag: "Tourism", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/f401a5212872781.Y3JvcCwxNDk5LDExNzMsMCww.jpg" },
+    { title: "Dental Social Series", tag: "Medical", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/07bed2212866213.Y3JvcCwxNDk5LDExNzMsMCww.jpg" },
+    { title: "شركة مكه للتكييفات وفلاتر المياه", tag: "Commercial", image: "https://mir-s3-cdn-cf.behance.net/projects/808/dc33ff210731955.Y3JvcCwxOTk5LDE1NjQsMCww.png" },
+    { title: "طب الأسنان — Identity & Social", tag: "Brand Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/8d5dc7210731377.Y3JvcCwxOTk5LDE1NjQsMCww.jpg" },
+    { title: "الموسى لالحاق العمالة بالخارج", tag: "Recruitment", image: "https://mir-s3-cdn-cf.behance.net/projects/808/ee6314210716469.Y3JvcCwxOTk5LDE1NjQsMCww.jpg" },
+    { title: "United المتحدة", tag: "Corporate", image: "https://mir-s3-cdn-cf.behance.net/projects/808/d34298210646733.Y3JvcCwxOTk5LDE1NjQsMCww.jpg" }
+  ];
+
+  const LOGO_PROJECTS = [
+    { title: "Ward Al Taif | هوية ورد الطائف", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/a67970221184937.Y3JvcCwxOTk5LDE1NjQsMCww.png" },
+    { title: "Green River Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/4169f3221185189.Y3JvcCwxOTk5LDE1NjQsMCww.png" },
+    { title: "sahwa Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/1a4346221184737.Y3JvcCwxOTk5LDE1NjQsMCww.png" },
+    { title: "دار الصحابة Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/9cbe44221184507.Y3JvcCwxOTk5LDE1NjQsMCww.png" }
+  ];
+
+  function mountCards(targetId, items) {
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    el.innerHTML = items
+      .map(
+        (p) => `
+          <button type="button" class="nb-proj-card" data-lightbox="${p.image}">
+            <div class="nb-proj-thumb"><img src="${p.image}" alt="${p.title}" loading="lazy" /></div>
+            <div class="nb-proj-meta">
+              <strong>${p.title}</strong>
+              <span>${p.tag}</span>
+            </div>
+          </button>
+        `
+      )
+      .join("");
+    el.querySelectorAll("[data-lightbox]").forEach((btn) => {
+      btn.addEventListener("click", () => openLightbox(btn.dataset.lightbox));
+    });
+  }
+
+  mountCards("social-grid", SOCIAL_PROJECTS);
+  mountCards("logos-grid", LOGO_PROJECTS);
   document.getElementById("lightbox-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
