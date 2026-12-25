@@ -1,4 +1,5 @@
 {
+  "id": "https://newbranddm.github.io/",
   "name": "New Brand Digital Marketing",
   "short_name": "New Brand",
   "description": "A digital marketing agency that truly adds real value!",
@@ -8,12 +9,16 @@
   "orientation": "portrait-primary",
   "background_color": "#f6f9fb",
   "theme_color": "#007ec6",
+  "lang": "en",
+  "dir": "auto",
+  "prefer_related_applications": false,
+  "categories": ["business", "marketing", "productivity"],
   "icons": [
     {
       "src": "assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "assets/icon-512.png",
