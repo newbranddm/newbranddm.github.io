@@ -260,29 +260,182 @@
     pmDlg.showModal();
   }
 
-  function mountCards(targetId, items) {
-    const el = document.getElementById(targetId);
-    if (!el) return;
-    el.innerHTML = items
-      .map(
-        (p, idx) => `
-          <button type="button" class="nb-proj-card" data-idx="${idx}">
-            <div class="nb-proj-thumb"><img src="${p.image}" alt="${p.title}" loading="lazy" /></div>
-            <div class="nb-proj-meta">
-              <strong>${p.title}</strong>
-              <span>${p.tag}${p.gallery ? ` · ${p.gallery.length}` : ""}</span>
-            </div>
-          </button>
-        `
-      )
-      .join("");
-    el.querySelectorAll(".nb-proj-card").forEach((btn) => {
-      btn.addEventListener("click", () => openProjectModal(items[Number(btn.dataset.idx)]));
+  // 3D Auto-Playing Coverflow Deck (matching drboda3.github.io motion!)
+  function mountCoverflowDeck(targetId, items) {
+    const wrap = document.getElementById(targetId);
+    if (!wrap || !items.length) return;
+
+    let active = 0;
+    let timer = null;
+    let resumeTimer = null;
+    let interacting = false;
+    let startX = null;
+    let moved = false;
+    const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
+
+    wrap.innerHTML = `
+      <div class="nb-deck-stage">
+        <div class="nb-deck-track">
+          ${items
+            .map(
+              (p, idx) => `
+                <button type="button" class="nb-deck-card" data-idx="${idx}" aria-label="${p.title}">
+                  <img src="${p.image}" alt="${p.title}" loading="${idx < 3 ? "eager" : "lazy"}" decoding="async" />
+                </button>
+              `
+            )
+            .join("")}
+        </div>
+      </div>
+      <div class="nb-deck-info">
+        <div class="nb-deck-counter"></div>
+        <div class="nb-deck-title"></div>
+        <div class="nb-deck-tag"></div>
+      </div>
+      <div class="nb-deck-controls">
+        <button type="button" class="nb-deck-btn nb-prev">← PREV</button>
+        <button type="button" class="nb-deck-open">VIEW DESIGNS ↗</button>
+        <button type="button" class="nb-deck-btn nb-next">NEXT →</button>
+      </div>
+    `;
+
+    const stage = wrap.querySelector(".nb-deck-stage");
+    const cards = wrap.querySelectorAll(".nb-deck-card");
+    const counterEl = wrap.querySelector(".nb-deck-counter");
+    const titleEl = wrap.querySelector(".nb-deck-title");
+    const tagEl = wrap.querySelector(".nb-deck-tag");
+    const prevBtn = wrap.querySelector(".nb-prev");
+    const nextBtn = wrap.querySelector(".nb-next");
+    const openBtn = wrap.querySelector(".nb-deck-open");
+
+    function updateControlsText() {
+      const isAr = document.documentElement.lang === "ar";
+      prevBtn.textContent = isAr ? "السابق →" : "← PREV";
+      nextBtn.textContent = isAr ? "← التالي" : "NEXT →";
+      openBtn.textContent = isAr ? "عرض تصاميم المشروع ↗" : "VIEW DESIGNS ↗";
+    }
+
+    function position() {
+      const total = cards.length;
+      const mobile = isMobile();
+      cards.forEach((card, idx) => {
+        let delta = idx - active;
+        if (delta > total / 2) delta -= total;
+        if (delta < -total / 2) delta += total;
+        const abs = Math.abs(delta);
+        const sign = delta === 0 ? 0 : delta > 0 ? 1 : -1;
+        const tx = delta === 0 ? 0 : sign * (mobile ? 88 + (abs - 1) * 58 : 145 + (abs - 1) * 100);
+        const ty = abs === 0 ? -6 : abs * 12;
+        const tz = abs === 0 ? 36 : -abs * 165;
+        const rotY = -delta * 20;
+        const rotZ = delta * 1.4;
+        const scale = abs === 0 ? 1.03 : Math.max(0.64, 0.9 - (abs - 1) * 0.08);
+        const opacity = abs > 3 ? 0 : abs === 0 ? 1 : Math.max(0.24, 0.8 - (abs - 1) * 0.24);
+        const blur = mobile || abs === 0 ? 0 : Math.min(3.5, abs * 1.2);
+
+        card.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+        card.style.zIndex = String(100 - abs);
+        card.style.opacity = String(opacity);
+        card.style.filter =
+          abs === 0 ? "none" : mobile ? `brightness(${Math.max(0.6, 0.88 - abs * 0.14)})` : `blur(${blur}px) brightness(${Math.max(0.5, 0.84 - abs * 0.14)})`;
+        card.classList.toggle("is-active", delta === 0);
+      });
+
+      const p = items[active];
+      counterEl.textContent = `${String(active + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+      titleEl.textContent = p.title;
+      tagEl.textContent = `${p.tag}${p.gallery ? ` · ${p.gallery.length} designs` : ""}`;
+      updateControlsText();
+    }
+
+    function step(dir) {
+      active = (active + dir + items.length) % items.length;
+      position();
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+    }
+
+    function start() {
+      stop();
+      if (interacting || document.hidden || pmDlg.open || dlg.open) return;
+      timer = setInterval(() => {
+        if (interacting || document.hidden || pmDlg.open || dlg.open) return;
+        step(1);
+      }, 1200);
+    }
+
+    function pauseBriefly(ms = 2400) {
+      stop();
+      resumeTimer = setTimeout(() => {
+        interacting = false;
+        start();
+      }, ms);
+    }
+
+    prevBtn.addEventListener("click", () => { step(-1); pauseBriefly(); });
+    nextBtn.addEventListener("click", () => { step(1); pauseBriefly(); });
+    openBtn.addEventListener("click", () => { stop(); openProjectModal(items[active]); });
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        if (moved) return;
+        const idx = Number(card.dataset.idx);
+        if (idx === active) {
+          stop();
+          openProjectModal(items[active]);
+        } else {
+          active = idx;
+          position();
+          pauseBriefly();
+        }
+      });
     });
+
+    stage.addEventListener("pointerdown", (e) => {
+      startX = e.clientX;
+      moved = false;
+      interacting = true;
+      stop();
+      stage.classList.add("is-dragging");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (startX === null) return;
+      if (Math.abs(e.clientX - startX) > 42) {
+        step(e.clientX < startX ? 1 : -1);
+        startX = e.clientX;
+        moved = true;
+      }
+    });
+    window.addEventListener("pointerup", () => {
+      if (startX !== null) {
+        startX = null;
+        stage.classList.remove("is-dragging");
+        pauseBriefly(2200);
+      }
+    });
+
+    if (!isMobile()) {
+      stage.addEventListener("pointerenter", () => { interacting = true; stop(); });
+      stage.addEventListener("pointerleave", () => {
+        interacting = false;
+        if (startX === null) start();
+      });
+    }
+
+    pmDlg.addEventListener("close", () => start());
+    dlg.addEventListener("close", () => start());
+    langBtn.addEventListener("click", () => setTimeout(updateControlsText, 0));
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+
+    position();
+    start();
   }
 
-  mountCards("social-grid", SOCIAL_PROJECTS);
-  mountCards("logos-grid", LOGO_PROJECTS);
+  mountCoverflowDeck("social-deck", SOCIAL_PROJECTS);
+  mountCoverflowDeck("logos-deck", LOGO_PROJECTS);
   document.getElementById("lightbox-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
