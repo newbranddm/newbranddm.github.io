@@ -373,8 +373,19 @@ html[dir="rtl"] .service-row:hover .row-main h3 { transform: translateX(-10px); 
 .faq-item[open] summary::after { content: "−"; color: var(--green); }
 .faq-item p { margin-top: 12px; font-size: 15px; color: var(--muted); line-height: 1.9; }
 
-.footer-socials { display: flex; align-items: center; gap: 18px; }
-.footer-socials a:hover { color: var(--green); }
+.footer-socials { display: flex; align-items: center; gap: 10px; }
+.footer-socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e6eef5;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.footer-socials a:hover { transform: translateY(-2px); border-color: var(--green); color: var(--green); }
 
 /* Floating Social Stack (Facebook, Instagram & WhatsApp) */
 .fab-stack {
