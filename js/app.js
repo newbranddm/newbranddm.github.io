@@ -299,10 +299,7 @@
         el.addEventListener("click", () => openLightbox(el.src, p.gallery));
       });
     } else {
-      const extra = p.behanceUrl
-        ? `<div style="margin-top:16px"><a href="${p.behanceUrl}" target="_blank" rel="noopener noreferrer" class="btn-wipe btn-green"><span>View Full Project</span><span class="arr">↗</span></a></div>`
-        : "";
-      pmBody.innerHTML = `<div class="pm-strips"><img src="${p.image}" alt="${p.title}" /></div>${extra}`;
+      pmBody.innerHTML = `<div class="pm-strips"><img src="${p.image}" alt="${p.title}" /></div>`;
       pmBody.querySelector("img").addEventListener("click", () => openLightbox(p.image));
     }
     pmBody.scrollTop = 0;
