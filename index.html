@@ -14,12 +14,25 @@
   <link rel="apple-touch-icon" sizes="192x192" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" sizes="512x512" href="assets/icon-512.png" />
   <meta name="description" content="New Brand Digital Marketing — AI Creative Direction, High-ROAS Campaigns, Brand Identity &amp; Social Media Ads across Egypt &amp; the GCC." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://newbranddm.github.io/" />
+  <meta property="og:title" content="New Brand — Digital Marketing Agency" />
+  <meta property="og:description" content="A digital marketing agency that truly adds real value!" />
+  <meta property="og:image" content="https://newbranddm.github.io/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="New Brand — Digital Marketing Agency" />
+  <meta name="twitter:description" content="A digital marketing agency that truly adds real value!" />
+  <meta name="twitter:image" content="https://newbranddm.github.io/assets/og-image.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Bricolage+Grotesque:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=11" />
+  <link rel="stylesheet" href="css/style.css?v=12" />
 </head>
 <body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <!-- Custom Desktop Cursor Pill -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true"><span>VIEW</span></div>
   <!-- Sticky Hide/Show Glass Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -46,9 +59,23 @@
           <span data-i18n="cta_start">Start a project</span>
           <span class="arr">→</span>
         </a>
+        <button type="button" class="nb-menu-btn" id="nb-menu-btn" aria-label="Open menu"><span></span><span></span></button>
       </div>
     </div>
   </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="nb-mobile-drawer" id="nb-mobile-drawer" aria-hidden="true">
+    <div class="nb-mobile-inner">
+      <a href="#work" data-i18n="nav_work">Work</a>
+      <a href="#social" data-i18n="nav_social">Social Media</a>
+      <a href="#logos" data-i18n="nav_logos">Logos</a>
+      <a href="#reels" data-i18n="nav_reels">Reels</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#faq" data-i18n="faq_eye">FAQ</a>
+      <a href="https://wa.me/201096648048" target="_blank" rel="noopener noreferrer" class="btn-wipe btn-green"><span data-i18n="cta_talk">Let&rsquo;s talk</span><span class="arr">→</span></a>
+    </div>
+  </div>
 
   <main id="top">
     <!-- Asymmetric Kinetic Editorial Hero (No Cover Image!) -->
@@ -141,10 +168,41 @@
     <!-- 4-Column Stats Bar -->
     <section class="stats-bar">
       <div class="container stats-row">
-        <div class="stat-item reveal"><strong>10+</strong><span data-i18n="st1">Years Creative Experience</span></div>
-        <div class="stat-item reveal"><strong>6</strong><span data-i18n="st2">Egypt &amp; GCC Markets</span></div>
+        <div class="stat-item reveal"><strong data-count="10" data-suffix="+">10+</strong><span data-i18n="st1">Years Creative Experience</span></div>
+        <div class="stat-item reveal"><strong data-count="6" data-suffix="">6</strong><span data-i18n="st2">Egypt &amp; GCC Markets</span></div>
         <div class="stat-item reveal"><strong>AI+</strong><span data-i18n="st3">Modern Production Stack</span></div>
         <div class="stat-item reveal"><strong>ROAS</strong><span data-i18n="st4">Performance-First Focus</span></div>
+      </div>
+    </section>
+
+    <!-- Client Trust Strip -->
+    <section class="clients-strip" aria-label="Trusted clients">
+      <div class="container clients-head">
+        <span class="eyebrow" data-i18n="clients_eye">TRUSTED BY BRANDS ACROSS EGYPT &amp; GCC</span>
+      </div>
+      <div class="clients-marquee" aria-hidden="true">
+        <div class="clients-track">
+          <span>Infinity Hills</span><i>·</i>
+          <span>New Waves Qatar</span><i>·</i>
+          <span>Glitch Adv</span><i>·</i>
+          <span>Ward Al Taif</span><i>·</i>
+          <span>Green River</span><i>·</i>
+          <span>GROOVY</span><i>·</i>
+          <span>ASOL TEC</span><i>·</i>
+          <span>Advance معمار</span><i>·</i>
+          <span>Travel Land</span><i>·</i>
+          <span>United المتحدة</span><i>·</i>
+          <span>Infinity Hills</span><i>·</i>
+          <span>New Waves Qatar</span><i>·</i>
+          <span>Glitch Adv</span><i>·</i>
+          <span>Ward Al Taif</span><i>·</i>
+          <span>Green River</span><i>·</i>
+          <span>GROOVY</span><i>·</i>
+          <span>ASOL TEC</span><i>·</i>
+          <span>Advance معمار</span><i>·</i>
+          <span>Travel Land</span><i>·</i>
+          <span>United المتحدة</span><i>·</i>
+        </div>
       </div>
     </section>
 
@@ -321,22 +379,39 @@
       </div>
     </section>
 
-    <!-- Big CTA Band -->
+    <!-- Big CTA Band + Quick Quote WhatsApp Form -->
     <section id="contact" class="cta-band">
-      <div class="container cta-band-inner">
+      <div class="container cta-band-grid">
         <div>
           <span class="eyebrow dark-eye" data-i18n="contact_eye">LET&rsquo;S TALK</span>
           <h2 data-i18n="contact_title">Ready to launch your next campaign?</h2>
+          <p class="cta-sub" data-i18n="quote_sub">Send a quick brief and it opens directly on WhatsApp ready to chat.</p>
+          <div class="contact-actions" style="margin-top:24px">
+            <a href="https://wa.me/201096648048" target="_blank" rel="noopener noreferrer" class="btn-wipe btn-green">
+              <span>WhatsApp: 01096648048</span>
+              <span class="arr">→</span>
+            </a>
+            <a href="mailto:newbranddm@gmail.com" class="btn-wipe btn-outline-light">
+              <span>newbranddm@gmail.com</span>
+            </a>
+          </div>
         </div>
-        <div class="contact-actions">
-          <a href="https://wa.me/201096648048" target="_blank" rel="noopener noreferrer" class="btn-wipe btn-green">
-            <span>WhatsApp: 01096648048</span>
+
+        <form id="quote-form" class="quote-form">
+          <input type="text" id="q-name" required placeholder="Your Name" data-i18n-ph="q_name" />
+          <select id="q-service">
+            <option value="AI Creative Direction">AI Creative Direction</option>
+            <option value="High-ROAS Campaigns">High-ROAS Campaigns</option>
+            <option value="Brand Identity & Logo">Brand Identity &amp; Logo</option>
+            <option value="Social Media Designs & Ads">Social Media Designs &amp; Ads</option>
+            <option value="Reels & Motion Video">Reels &amp; Motion Video</option>
+          </select>
+          <textarea id="q-brief" rows="3" placeholder="Tell us briefly about your project..." data-i18n-ph="q_brief"></textarea>
+          <button type="submit" class="btn-wipe btn-green" style="width:100%;justify-content:center">
+            <span data-i18n="q_send">Send via WhatsApp</span>
             <span class="arr">→</span>
-          </a>
-          <a href="mailto:newbranddm@gmail.com" class="btn-wipe btn-outline-light">
-            <span>newbranddm@gmail.com</span>
-          </a>
-        </div>
+          </button>
+        </form>
       </div>
     </section>
   </main>
@@ -384,10 +459,13 @@
   </dialog>
 
   <dialog id="lightbox" class="lightbox">
-    <button type="button" class="lightbox-close" id="lightbox-close">×</button>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous image">‹</button>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next image">›</button>
+    <div class="lb-counter" id="lb-counter"></div>
     <img id="lightbox-img" alt="Preview" />
   </dialog>
 
-  <script src="js/app.js?v=11"></script>
+  <script src="js/app.js?v=12"></script>
 </body>
 </html>
