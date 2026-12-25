@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.newbranddm.twa",
+      "sha256_cert_fingerprints": [
+        "4A:5E:F5:54:B3:8A:62:14:93:72:8E:E5:B4:25:F2:45:8F:B5:71:18:E5:69:22:3D:2D:E3:44:C0:95:D7:88:84"
+      ]
+    }
+  }
+]
