@@ -257,6 +257,72 @@ html[lang="ar"] .hero-title { line-height: 1.38; letter-spacing: -0.01em; font-s
 
 /* Reels Grid */
 .reels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+/* Social Media & Logos Showcase Grids (pulled from drboda3.github.io) */
+.nb-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.nb-logos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.nb-proj-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0;
+  text-align: start;
+  cursor: zoom-in;
+  transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.nb-proj-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--blue);
+  box-shadow: 0 14px 32px rgba(0, 126, 198, 0.14);
+}
+.nb-proj-thumb {
+  width: 100%;
+  aspect-ratio: 808 / 632;
+  overflow: hidden;
+  background: var(--dark);
+}
+.nb-proj-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease);
+}
+.nb-proj-card:hover .nb-proj-thumb img { transform: scale(1.05); }
+.nb-proj-meta { padding: 12px 14px; }
+.nb-proj-meta strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+}
+.nb-proj-meta span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+}
+@media (max-width: 980px) {
+  .nb-projects-grid, .nb-logos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .nb-projects-grid, .nb-logos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .nb-proj-meta { padding: 10px; }
+  .nb-proj-meta strong { font-size: 12px; }
+}
 .reel-card {
   border-radius: 20px; overflow: hidden; background: var(--surface);
   border: 1px solid var(--border); transition: transform 0.3s var(--ease), border-color 0.25s ease;
