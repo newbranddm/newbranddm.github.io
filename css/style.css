@@ -336,17 +336,72 @@ html[dir="rtl"] .service-row:hover .row-main h3 { transform: translateX(-10px); 
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-/* Floating WhatsApp FAB */
-.wa-fab {
-  position: fixed; right: 22px; bottom: 22px; z-index: 190;
-  width: 56px; height: 56px; border-radius: 50%;
-  background: var(--green); color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 12px 30px rgba(0, 200, 83, 0.4);
-  transition: transform 0.25s var(--ease);
+/* Clean calm two-tone accent underline bar (inspired by netarabia.com) */
+.section-head::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--blue) 50%, var(--green) 50%);
 }
-.wa-fab:hover { transform: scale(1.1); }
-html[dir="rtl"] .wa-fab { right: auto; left: 22px; }
+
+/* FAQ Accordion */
+.faq-wrap { max-width: 820px; }
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px 22px;
+  transition: border-color 0.25s ease;
+}
+.faq-item[open] { border-color: var(--blue); }
+.faq-item summary {
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 20px; color: var(--blue); font-weight: 800; }
+.faq-item[open] summary::after { content: "−"; color: var(--green); }
+.faq-item p { margin-top: 12px; font-size: 15px; color: var(--muted); line-height: 1.9; }
+
+.footer-socials { display: flex; align-items: center; gap: 18px; }
+.footer-socials a:hover { color: var(--green); }
+
+/* Floating Social Stack (Facebook, Instagram & WhatsApp) */
+.fab-stack {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 190;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html[dir="rtl"] .fab-stack { right: auto; left: 20px; }
+.fab-item {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+.fab-item:hover { transform: scale(1.1); }
+.fab-fb { background: #1877f2; }
+.fab-ig { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
+.fab-wa { width: 54px; height: 54px; background: var(--green); box-shadow: 0 12px 30px rgba(0, 200, 83, 0.38); }
 
 /* Lightbox */
 .lightbox { margin: auto; padding: 12px; border: 1px solid var(--border); border-radius: 16px; background: var(--dark); max-width: 92vw; max-height: 92vh; }
