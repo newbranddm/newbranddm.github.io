@@ -174,51 +174,110 @@
     btn.addEventListener("click", () => openLightbox(btn.dataset.lightbox));
   });
 
-  // Social Media Designs & Logos imported from drboda3.github.io
+  // Social Media Designs & Logos with REAL inner galleries (from drboda3.github.io)
+  const DRB = "https://drboda3.github.io/assets/projects";
+  const seq = (slug, n) => Array.from({ length: n }, (_, i) => `${DRB}/${slug}/${String(i + 1).padStart(2, "0")}.jpg`);
+
   const SOCIAL_PROJECTS = [
-    { title: "Real Estate — Identity & Social", tag: "Real Estate", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/af2366259628159.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg" },
-    { title: "الجمعية الشرعية بالمحلة الكبرى", tag: "Social Media", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/1d9881259627877.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg" },
-    { title: "Dental Clinic — Identity & Social", tag: "Medical", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/2ba214259627525.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg" },
-    { title: "Dr. Alaa Makram Clinic", tag: "Medical", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/32819d259625545.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg" },
-    { title: "NEW BRAND — Identity & Social", tag: "Brand Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/6c68cf211817889.Y3JvcCwxNDk5LDExNzMsMCww.png" },
-    { title: "GROOVY", tag: "Social Media", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/c377bd211808943.Y3JvcCwxNDk5LDExNzMsMCww.png" },
-    { title: "Advance معمار", tag: "Real Estate", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/70fc16211811023.Y3JvcCwxNDk5LDExNzMsMCww.png" },
-    { title: "ASOL TEC", tag: "Tech & B2B", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/cddc80211806319.Y3JvcCwxNDk5LDExNzMsMCww.png" },
-    { title: "Abo Amar", tag: "Social Media", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/9d88a6212874119.Y3JvcCwxNDk5LDExNzMsMCww.jpg" },
-    { title: "مفروشات", tag: "Retail", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/3f2913212876979.Y3JvcCwxNDk5LDExNzMsMCww.jpg" },
-    { title: "Travel land", tag: "Tourism", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/f401a5212872781.Y3JvcCwxNDk5LDExNzMsMCww.jpg" },
-    { title: "Dental Social Series", tag: "Medical", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/07bed2212866213.Y3JvcCwxNDk5LDExNzMsMCww.jpg" },
-    { title: "شركة مكه للتكييفات وفلاتر المياه", tag: "Commercial", image: "https://mir-s3-cdn-cf.behance.net/projects/808/dc33ff210731955.Y3JvcCwxOTk5LDE1NjQsMCww.png" },
-    { title: "طب الأسنان — Identity & Social", tag: "Brand Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/8d5dc7210731377.Y3JvcCwxOTk5LDE1NjQsMCww.jpg" },
-    { title: "الموسى لالحاق العمالة بالخارج", tag: "Recruitment", image: "https://mir-s3-cdn-cf.behance.net/projects/808/ee6314210716469.Y3JvcCwxOTk5LDE1NjQsMCww.jpg" },
-    { title: "United المتحدة", tag: "Corporate", image: "https://mir-s3-cdn-cf.behance.net/projects/808/d34298210646733.Y3JvcCwxOTk5LDE1NjQsMCww.jpg" }
+    { title: "Real Estate — Identity & Social", tag: "Real Estate", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/af2366259628159.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg", mode: "grid", gallery: seq("real-estate-brand-identity", 8) },
+    { title: "الجمعية الشرعية بالمحلة الكبرى", tag: "Social Media", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/1d9881259627877.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg", mode: "strip", gallery: ["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/adbf39259627877.6b17ae984dc01.jpg"] },
+    { title: "Dental Clinic — Identity & Social", tag: "Medical", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/2ba214259627525.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg", mode: "strip", gallery: ["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/799ebc259627525.6b17ace79ce94.jpg"] },
+    { title: "Dr. Alaa Makram Clinic", tag: "Medical", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/32819d259625545.Y3JvcCwyODc2LDIyNTAsNjQsMA.jpg", mode: "grid", gallery: seq("dr-alaa-makram-clinic", 8) },
+    { title: "NEW BRAND — Identity & Social", tag: "Brand Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/6c68cf211817889.Y3JvcCwxNDk5LDExNzMsMCww.png", mode: "grid", gallery: seq("new-brand-identity-social", 8) },
+    { title: "GROOVY", tag: "Social Media", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/c377bd211808943.Y3JvcCwxNDk5LDExNzMsMCww.png", mode: "grid", gallery: seq("groovy-social-media", 8) },
+    {
+      title: "Advance معمار", tag: "Real Estate",
+      image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/70fc16211811023.Y3JvcCwxNDk5LDExNzMsMCww.png",
+      mode: "grid",
+      gallery: [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/4165dd211811023.672a2fbc1fd90.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/e1a767211811023.672a2fbc1eb4e.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/1cebe0211811023.672a2fbc1c3e2.jpeg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/58a359211811023.672a2fbc1ab90.jpeg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/4ab184211811023.672a2fbc1b45a.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/34bdff211811023.672a2fbc1e5e4.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/cfc901211811023.672a2fbc1f55b.png",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_3840_webp/796e56211811023.672a2fbc2083e.png"
+      ]
+    },
+    { title: "ASOL TEC", tag: "Tech & B2B", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/cddc80211806319.Y3JvcCwxNDk5LDExNzMsMCww.png", mode: "grid", gallery: seq("asol-tec-social", 8) },
+    { title: "Abo Amar", tag: "Social Media", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/9d88a6212874119.Y3JvcCwxNDk5LDExNzMsMCww.jpg", mode: "grid", gallery: seq("abo-amar-social", 8) },
+    { title: "مفروشات", tag: "Retail", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/3f2913212876979.Y3JvcCwxNDk5LDExNzMsMCww.jpg", mode: "grid", gallery: seq("home-furnishings-social", 6) },
+    { title: "Travel land", tag: "Tourism", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/f401a5212872781.Y3JvcCwxNDk5LDExNzMsMCww.jpg", mode: "grid", gallery: seq("travel-land-social", 8) },
+    { title: "Dental Social Series", tag: "Medical", image: "https://mir-s3-cdn-cf.behance.net/projects/max_808/07bed2212866213.Y3JvcCwxNDk5LDExNzMsMCww.jpg", mode: "grid", gallery: seq("dental-social-series", 8) },
+    { title: "شركة مكه للتكييفات وفلاتر المياه", tag: "Commercial", image: "https://mir-s3-cdn-cf.behance.net/projects/808/dc33ff210731955.Y3JvcCwxOTk5LDE1NjQsMCww.png", mode: "grid", gallery: seq("makkah-ac-filters", 8) },
+    {
+      title: "طب الأسنان — Identity & Social", tag: "Brand Identity",
+      image: "https://mir-s3-cdn-cf.behance.net/projects/808/8d5dc7210731377.Y3JvcCwxOTk5LDE1NjQsMCww.jpg",
+      mode: "grid",
+      gallery: [
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/cf1cc5210731377.67169d430f180.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/3125bf210731377.67169d430895c.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/ed15bb210731377.67169d430ac7f.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/aa16eb210731377.67169d430970a.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/12fc85210731377.67169d430eb12.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/8c48f2210731377.67169d4309031.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/f97f9f210731377.67169d430baac.jpg",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/bc727d210731377.67169d430c19a.jpg"
+      ]
+    },
+    { title: "الموسى لالحاق العمالة بالخارج", tag: "Recruitment", image: "https://mir-s3-cdn-cf.behance.net/projects/808/ee6314210716469.Y3JvcCwxOTk5LDE1NjQsMCww.jpg", mode: "grid", gallery: seq("al-mousa-recruitment", 8) },
+    { title: "United المتحدة", tag: "Corporate", image: "https://mir-s3-cdn-cf.behance.net/projects/808/d34298210646733.Y3JvcCwxOTk5LDE1NjQsMCww.jpg", mode: "grid", gallery: seq("united-brand-identity", 8) }
   ];
 
   const LOGO_PROJECTS = [
-    { title: "Ward Al Taif | هوية ورد الطائف", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/a67970221184937.Y3JvcCwxOTk5LDE1NjQsMCww.png" },
-    { title: "Green River Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/4169f3221185189.Y3JvcCwxOTk5LDE1NjQsMCww.png" },
-    { title: "sahwa Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/1a4346221184737.Y3JvcCwxOTk5LDE1NjQsMCww.png" },
-    { title: "دار الصحابة Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/9cbe44221184507.Y3JvcCwxOTk5LDE1NjQsMCww.png" }
+    { title: "Ward Al Taif | هوية ورد الطائف", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/a67970221184937.Y3JvcCwxOTk5LDE1NjQsMCww.png", mode: "strip", gallery: ["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/91f72d221184937.67d03fa15d8bc.jpg"] },
+    { title: "Green River Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/4169f3221185189.Y3JvcCwxOTk5LDE1NjQsMCww.png", mode: "strip", gallery: ["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/fecef1221185189.67d0407defc5a.jpg"] },
+    { title: "sahwa Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/1a4346221184737.Y3JvcCwxOTk5LDE1NjQsMCww.png", behanceUrl: "https://www.behance.net/gallery/221184737/sahwa-Logo-Brand-Identity" },
+    { title: "دار الصحابة Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/9cbe44221184507.Y3JvcCwxOTk5LDE1NjQsMCww.png", behanceUrl: "https://www.behance.net/gallery/221184507/-Logo-Brand-Identity" }
   ];
+
+  // In-page Project Gallery Modal
+  const pmDlg = document.getElementById("project-modal");
+  const pmTitle = document.getElementById("pm-title");
+  const pmTag = document.getElementById("pm-tag");
+  const pmBody = document.getElementById("pm-body");
+  document.getElementById("pm-close").addEventListener("click", () => pmDlg.close());
+  pmDlg.addEventListener("click", (e) => { if (e.target === pmDlg) pmDlg.close(); });
+
+  function openProjectModal(p) {
+    pmTag.textContent = p.tag;
+    pmTitle.textContent = p.title;
+    if (p.gallery && p.gallery.length) {
+      const cls = p.mode === "strip" ? "pm-strips" : "pm-grid";
+      pmBody.innerHTML = `<div class="${cls}">${p.gallery.map((u, i) => `<img src="${u}" alt="${p.title} ${i + 1}" loading="lazy" />`).join("")}</div>`;
+      pmBody.querySelectorAll("img").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(el.src));
+      });
+    } else {
+      const extra = p.behanceUrl
+        ? `<div style="margin-top:16px"><a href="${p.behanceUrl}" target="_blank" rel="noopener noreferrer" class="btn-wipe btn-green"><span>View Full Project</span><span class="arr">↗</span></a></div>`
+        : "";
+      pmBody.innerHTML = `<div class="pm-strips"><img src="${p.image}" alt="${p.title}" /></div>${extra}`;
+      pmBody.querySelector("img").addEventListener("click", () => openLightbox(p.image));
+    }
+    pmBody.scrollTop = 0;
+    pmDlg.showModal();
+  }
 
   function mountCards(targetId, items) {
     const el = document.getElementById(targetId);
     if (!el) return;
     el.innerHTML = items
       .map(
-        (p) => `
-          <button type="button" class="nb-proj-card" data-lightbox="${p.image}">
+        (p, idx) => `
+          <button type="button" class="nb-proj-card" data-idx="${idx}">
             <div class="nb-proj-thumb"><img src="${p.image}" alt="${p.title}" loading="lazy" /></div>
             <div class="nb-proj-meta">
               <strong>${p.title}</strong>
-              <span>${p.tag}</span>
+              <span>${p.tag}${p.gallery ? ` · ${p.gallery.length}` : ""}</span>
             </div>
           </button>
         `
       )
       .join("");
-    el.querySelectorAll("[data-lightbox]").forEach((btn) => {
-      btn.addEventListener("click", () => openLightbox(btn.dataset.lightbox));
+    el.querySelectorAll(".nb-proj-card").forEach((btn) => {
+      btn.addEventListener("click", () => openProjectModal(items[Number(btn.dataset.idx)]));
     });
   }
 
