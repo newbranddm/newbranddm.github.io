@@ -484,10 +484,10 @@
   }
 
   const DIGITAL_PROJECTS = [
-    { title: "motalim education app", tag: "Mobile App · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/3a632d219923335.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: ["https://drboda3.github.io/assets/projects/motalim-education-app/strip.jpg"] },
-    { title: "sahwa delivery app", tag: "Mobile App · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/85fe8a219923407.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: ["https://drboda3.github.io/assets/projects/sahwa-delivery-app/strip.jpg"] },
-    { title: "Meamar Real Estate Website", tag: "Website · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/236a86219923055.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: ["https://drboda3.github.io/assets/projects/meamar-real-estate-website/strip.jpg"] },
-    { title: "Eventsphere website", tag: "Website · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/65bc51219922685.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: ["https://drboda3.github.io/assets/projects/eventsphere-website/strip.jpg"] }
+    { title: "motalim education app", tag: "Mobile App · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/3a632d219923335.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: seq("motalim-education-app", 3) },
+    { title: "sahwa delivery app", tag: "Mobile App · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/85fe8a219923407.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: seq("sahwa-delivery-app", 3) },
+    { title: "Meamar Real Estate Website", tag: "Website · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/236a86219923055.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: seq("meamar-real-estate-website", 4) },
+    { title: "Eventsphere website", tag: "Website · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/65bc51219922685.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: seq("eventsphere-website", 3) }
   ];
 
   mountCoverflowDeck("social-deck", SOCIAL_PROJECTS);
