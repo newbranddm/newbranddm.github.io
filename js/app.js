@@ -275,8 +275,8 @@
   const LOGO_PROJECTS = [
     { title: "Ward Al Taif | هوية ورد الطائف", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/a67970221184937.Y3JvcCwxOTk5LDE1NjQsMCww.png", mode: "strip", gallery: ["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/91f72d221184937.67d03fa15d8bc.jpg"] },
     { title: "Green River Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/4169f3221185189.Y3JvcCwxOTk5LDE1NjQsMCww.png", mode: "strip", gallery: ["https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/fecef1221185189.67d0407defc5a.jpg"] },
-    { title: "sahwa Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/1a4346221184737.Y3JvcCwxOTk5LDE1NjQsMCww.png", behanceUrl: "https://www.behance.net/gallery/221184737/sahwa-Logo-Brand-Identity" },
-    { title: "دار الصحابة Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/9cbe44221184507.Y3JvcCwxOTk5LDE1NjQsMCww.png", behanceUrl: "https://www.behance.net/gallery/221184507/-Logo-Brand-Identity" }
+    { title: "sahwa Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/1a4346221184737.Y3JvcCwxOTk5LDE1NjQsMCww.png", mode: "strip", gallery: ["https://drboda3.github.io/assets/projects/sahwa-logo-identity/strip.jpg"] },
+    { title: "دار الصحابة Logo", tag: "Logo & Identity", image: "https://mir-s3-cdn-cf.behance.net/projects/808/9cbe44221184507.Y3JvcCwxOTk5LDE1NjQsMCww.png", mode: "strip", gallery: ["https://drboda3.github.io/assets/projects/dar-al-sahaba-identity/strip.jpg"] }
   ];
 
   // In-page Project Gallery Modal
