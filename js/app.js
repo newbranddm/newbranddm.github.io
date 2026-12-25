@@ -1,9 +1,10 @@
 (function () {
   const I18N = {
     en: {
-      nav_work: "Work", nav_social: "Social Media", nav_logos: "Logos", nav_reels: "Reels", nav_services: "Services", nav_process: "Process", nav_about: "About",
+      nav_work: "Work", nav_social: "Social Media", nav_logos: "Logos", nav_digital: "Web & Apps", nav_reels: "Reels", nav_services: "Services", nav_process: "Process", nav_about: "About",
       social_eye: "SOCIAL MEDIA", social_title: "Social Media Designs",
       logos_eye: "BRAND MARKS", logos_title: "Logos & Identity",
+      digital_eye: "UI / UX", digital_title: "Websites & Mobile Apps",
       cta_start: "Start a project", cta_talk: "Let's talk", cta_work: "See our work", cta_install: "Download App (APK)",
       install_ios: "On iPhone: tap Share then 'Add to Home Screen' to install New Brand App.",
       install_fallback: "Open browser menu and choose 'Install app' / 'Add to Home Screen'.",
@@ -40,9 +41,10 @@
       back_top: "Back to Top ↑"
     },
     ar: {
-      nav_work: "أعمالنا", nav_social: "السوشيال ميديا", nav_logos: "اللوجوهات", nav_reels: "الريلز", nav_services: "خدماتنا", nav_process: "آلية العمل", nav_about: "عن الشركة",
+      nav_work: "أعمالنا", nav_social: "السوشيال ميديا", nav_logos: "اللوجوهات", nav_digital: "المواقع والتطبيقات", nav_reels: "الريلز", nav_services: "خدماتنا", nav_process: "آلية العمل", nav_about: "عن الشركة",
       social_eye: "السوشيال ميديا", social_title: "تصاميم السوشيال ميديا",
       logos_eye: "الهوية البصرية", logos_title: "اللوجوهات",
+      digital_eye: "تصميم الواجهات UI / UX", digital_title: "المواقع والتطبيقات",
       cta_start: "ابدأ مشروعك", cta_talk: "تواصل معنا", cta_work: "استعرض أعمالنا", cta_install: "تحميل التطبيق (APK)",
       install_ios: "على الآيفون: اضغط زر المشاركة (Share) ثم اختر «إضافة إلى الشاشة الرئيسية» لتثبيت تطبيق نيو براند.",
       install_fallback: "افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
@@ -481,8 +483,16 @@
     start();
   }
 
+  const DIGITAL_PROJECTS = [
+    { title: "motalim education app", tag: "Mobile App · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/3a632d219923335.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: ["https://drboda3.github.io/assets/projects/motalim-education-app/strip.jpg"] },
+    { title: "sahwa delivery app", tag: "Mobile App · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/85fe8a219923407.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: ["https://drboda3.github.io/assets/projects/sahwa-delivery-app/strip.jpg"] },
+    { title: "Meamar Real Estate Website", tag: "Website · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/236a86219923055.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: ["https://drboda3.github.io/assets/projects/meamar-real-estate-website/strip.jpg"] },
+    { title: "Eventsphere website", tag: "Website · UI/UX", image: "https://mir-s3-cdn-cf.behance.net/projects/808/65bc51219922685.Y3JvcCwyOTk5LDIzNDYsMCww.jpg", mode: "strip", gallery: ["https://drboda3.github.io/assets/projects/eventsphere-website/strip.jpg"] }
+  ];
+
   mountCoverflowDeck("social-deck", SOCIAL_PROJECTS);
   mountCoverflowDeck("logos-deck", LOGO_PROJECTS);
+  mountCoverflowDeck("digital-deck", DIGITAL_PROJECTS);
   document.getElementById("lightbox-close").addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
 
