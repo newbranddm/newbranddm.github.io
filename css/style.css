@@ -342,6 +342,8 @@ html[dir="rtl"] .wa-fab { right: auto; left: 22px; }
   .nav-links, .nav-cta { display: none; }
 }
 @media (max-width: 680px) {
+  .navbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
+  .marquee-track { animation-duration: 40s; }
   .reel-badge { display: none; }
   .work-card, .work-card:nth-child(n) { grid-column: span 12; aspect-ratio: 4 / 3; }
   .stats-row, .funnel-grid { grid-template-columns: 1fr 1fr; }
