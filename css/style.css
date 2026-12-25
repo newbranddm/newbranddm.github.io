@@ -258,70 +258,114 @@ html[lang="ar"] .hero-title { line-height: 1.38; letter-spacing: -0.01em; font-s
 /* Reels Grid */
 .reels-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
 
-/* Social Media & Logos Showcase Grids (pulled from drboda3.github.io) */
-.nb-projects-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-.nb-logos-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-.nb-proj-card {
+/* Social Media & Logos 3D Auto-Play Coverflow Deck (matching drboda3.github.io) */
+.nb-deck-wrap {
   display: flex;
   flex-direction: column;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  padding: 0;
-  text-align: start;
-  cursor: zoom-in;
-  transition: transform 0.25s var(--ease), border-color 0.25s ease, box-shadow 0.25s ease;
+  align-items: center;
+  gap: 22px;
+  user-select: none;
+  touch-action: pan-y;
 }
-.nb-proj-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--blue);
-  box-shadow: 0 14px 32px rgba(0, 126, 198, 0.14);
-}
-.nb-proj-thumb {
+.nb-deck-stage {
+  position: relative;
   width: 100%;
-  aspect-ratio: 808 / 632;
+  height: clamp(290px, 38vw, 430px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
   overflow: hidden;
-  background: var(--dark);
+  cursor: grab;
 }
-.nb-proj-thumb img {
+.nb-deck-stage.is-dragging { cursor: grabbing; }
+.nb-deck-track {
+  position: relative;
+  width: clamp(270px, 34vw, 470px);
+  aspect-ratio: 808 / 632;
+  transform-style: preserve-3d;
+}
+.nb-deck-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 24px 56px rgba(7, 19, 31, 0.22);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease, border-color 0.3s ease;
+  will-change: transform, opacity;
+}
+.nb-deck-card.is-active {
+  border-color: var(--blue);
+  opacity: 1 !important;
+  box-shadow: 0 28px 68px rgba(0, 126, 198, 0.26), 0 0 0 2px rgba(0, 200, 83, 0.22);
+}
+.nb-deck-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.45s var(--ease);
 }
-.nb-proj-card:hover .nb-proj-thumb img { transform: scale(1.05); }
-.nb-proj-meta { padding: 12px 14px; }
-.nb-proj-meta strong {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.4;
+.nb-deck-info {
+  text-align: center;
+  max-width: 560px;
+}
+.nb-deck-counter {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+.nb-deck-title {
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 800;
+  line-height: 1.3;
   color: var(--text);
 }
-.nb-proj-meta span {
-  display: block;
-  margin-top: 2px;
-  font-size: 11px;
+.nb-deck-tag {
+  font-size: 13px;
   font-weight: 600;
-  color: var(--blue);
+  color: var(--muted);
+  margin-top: 4px;
 }
-@media (max-width: 980px) {
-  .nb-projects-grid, .nb-logos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nb-deck-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
 }
-@media (max-width: 520px) {
-  .nb-projects-grid, .nb-logos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .nb-proj-meta { padding: 10px; }
-  .nb-proj-meta strong { font-size: 12px; }
+.nb-deck-btn {
+  padding: 9px 18px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.nb-deck-btn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+.nb-deck-open {
+  padding: 10px 20px;
+  border-radius: 99px;
+  background: linear-gradient(120deg, var(--blue), var(--green));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.nb-deck-open:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+@media (max-width: 680px) {
+  .nb-deck-stage { height: 265px; }
+  .nb-deck-track { width: min(82vw, 330px); }
+  .nb-deck-card { box-shadow: 0 12px 26px rgba(7, 19, 31, 0.2) !important; }
 }
 .reel-card {
   border-radius: 20px; overflow: hidden; background: var(--surface);
