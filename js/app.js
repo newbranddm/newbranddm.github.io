@@ -2,7 +2,7 @@
   const I18N = {
     en: {
       nav_work: "Work", nav_reels: "Reels", nav_services: "Services", nav_process: "Process", nav_about: "About",
-      cta_start: "Start a project", cta_talk: "Let's talk", cta_work: "See our work", cta_install: "Install App",
+      cta_start: "Start a project", cta_talk: "Let's talk", cta_work: "See our work", cta_install: "Download App (APK)",
       install_ios: "On iPhone: tap Share then 'Add to Home Screen' to install New Brand App.",
       install_fallback: "Open browser menu and choose 'Install app' / 'Add to Home Screen'.",
       hero_badge: "DIGITAL MARKETING AGENCY · EGYPT & GCC",
@@ -36,7 +36,7 @@
     },
     ar: {
       nav_work: "أعمالنا", nav_reels: "الريلز", nav_services: "خدماتنا", nav_process: "آلية العمل", nav_about: "عن الشركة",
-      cta_start: "ابدأ مشروعك", cta_talk: "تواصل معنا", cta_work: "استعرض أعمالنا", cta_install: "تثبيت التطبيق",
+      cta_start: "ابدأ مشروعك", cta_talk: "تواصل معنا", cta_work: "استعرض أعمالنا", cta_install: "تحميل التطبيق (APK)",
       install_ios: "على الآيفون: اضغط زر المشاركة (Share) ثم اختر «إضافة إلى الشاشة الرئيسية» لتثبيت تطبيق نيو براند.",
       install_fallback: "افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».",
       hero_badge: "وكالة تسويق رقمي · مصر والخليج",
