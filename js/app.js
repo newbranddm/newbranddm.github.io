@@ -733,35 +733,67 @@
       }, ms);
     }
 
+    const DRAG_THRESHOLD = 14;
+    let activePointerId = null;
+    let startY = null;
+    let downCard = null;
+    let lastOpenAt = 0;
+
+    function openCard(card) {
+      if (!card || !card.dataset.src) return;
+      const now = Date.now();
+      if (now - lastOpenAt < 350) return;
+      lastOpenAt = now;
+      openLightbox(card.dataset.src, baseImgs);
+    }
+
+    function resetDrag() {
+      activePointerId = null;
+      startX = null;
+      startY = null;
+      lastX = null;
+      downCard = null;
+      viewport.classList.remove("is-dragging");
+    }
+
     viewport.addEventListener("pointerdown", (e) => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+      activePointerId = e.pointerId;
       startX = e.clientX;
+      startY = e.clientY;
       lastX = e.clientX;
       moved = false;
+      downCard = e.target.closest(".work-arc-card");
       paused = true;
       stop();
       viewport.classList.add("is-dragging");
     });
     window.addEventListener("pointermove", (e) => {
-      if (startX === null) return;
-      const dx = e.clientX - lastX;
-      if (Math.abs(e.clientX - startX) > 6) moved = true;
+      if (activePointerId === null || e.pointerId !== activePointerId) return;
+      if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > DRAG_THRESHOLD) {
+        moved = true;
+      }
+      if (moved) {
+        const dx = e.clientX - lastX;
+        const cardW = track.getBoundingClientRect().width || 260;
+        arcPos = ((arcPos - dx / cardW) % total + total) % total;
+        layout();
+      }
       lastX = e.clientX;
-      const cardW = track.getBoundingClientRect().width || 260;
-      arcPos = ((arcPos - dx / cardW) % total + total) % total;
-      layout();
     });
-    window.addEventListener("pointerup", () => {
-      if (startX !== null) {
-        startX = null;
-        lastX = null;
-        viewport.classList.remove("is-dragging");
+    window.addEventListener("pointerup", (e) => {
+      if (activePointerId === null || e.pointerId !== activePointerId) return;
+      const tapCard = !moved ? downCard : null;
+      resetDrag();
+      if (tapCard) {
+        openCard(tapCard);
+      } else {
         pauseBriefly(1600);
       }
     });
-    viewport.addEventListener("pointercancel", () => {
-      startX = null;
-      lastX = null;
-      viewport.classList.remove("is-dragging");
+    window.addEventListener("pointercancel", (e) => {
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      resetDrag();
       pauseBriefly(1600);
     });
 
@@ -771,7 +803,7 @@
         stop();
       });
       viewport.addEventListener("pointerleave", () => {
-        if (startX === null) {
+        if (activePointerId === null) {
           paused = false;
           start();
         }
@@ -781,7 +813,7 @@
     cards.forEach((card) => {
       card.addEventListener("click", () => {
         if (moved) return;
-        openLightbox(card.dataset.src, baseImgs);
+        openCard(card);
       });
     });
 
