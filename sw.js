@@ -1,8 +1,8 @@
-const CACHE_NAME = "newbrand-app-v9";
+const CACHE_NAME = "newbrand-app-v10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./css/style.css?v=19",
+  "./css/style.css?v=20",
   "./js/app.js?v=22",
   "./manifest.webmanifest",
   "./assets/logo.jpg",
