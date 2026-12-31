@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Bricolage+Grotesque:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=18" />
+  <link rel="stylesheet" href="css/style.css?v=19" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
@@ -238,17 +238,10 @@
       </div>
     </section>
 
-    <!-- Selected Work (Clip-Path Reveal Bento Grid) -->
-    <section id="work" class="section">
-      <div class="container">
-        <div class="work-grid">
-          <button type="button" class="work-card reveal" data-lightbox="assets/work/01.jpg"><img src="assets/work/01.jpg" alt="New Brand Work 01" loading="lazy" /></button>
-          <button type="button" class="work-card reveal" data-lightbox="assets/work/02.jpg"><img src="assets/work/02.jpg" alt="New Brand Work 02" loading="lazy" /></button>
-          <button type="button" class="work-card reveal" data-lightbox="assets/work/03.jpg"><img src="assets/work/03.jpg" alt="New Brand Work 03" loading="lazy" /></button>
-          <button type="button" class="work-card reveal" data-lightbox="assets/work/04.jpg"><img src="assets/work/04.jpg" alt="New Brand Work 04" loading="lazy" /></button>
-          <button type="button" class="work-card reveal" data-lightbox="assets/work/05.jpg"><img src="assets/work/05.jpg" alt="New Brand Work 05" loading="lazy" /></button>
-          <button type="button" class="work-card reveal" data-lightbox="assets/work/06.jpg"><img src="assets/work/06.jpg" alt="New Brand Work 06" loading="lazy" /></button>
-        </div>
+    <!-- Selected Work (Continuous Curved 3D Arched Carousel) -->
+    <section id="work" class="section work-arc-section">
+      <div class="work-arc-viewport" id="work-arc-viewport" aria-label="New Brand Services &amp; Work">
+        <div class="work-arc-track" id="work-arc-track"></div>
       </div>
     </section>
 
@@ -517,6 +510,6 @@
     <img id="lightbox-img" alt="Preview" />
   </dialog>
 
-  <script src="js/app.js?v=20"></script>
+  <script src="js/app.js?v=21"></script>
 </body>
 </html>
