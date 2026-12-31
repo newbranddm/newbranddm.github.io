@@ -566,6 +566,16 @@
     });
   }
 
+  // Subtle Desktop Mouse Ambient Spotlight across entire site
+  const cursorGlow = document.getElementById("cursor-glow");
+  if (cursorGlow && window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
+    window.addEventListener("pointermove", (e) => {
+      cursorGlow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      cursorGlow.classList.add("is-on");
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => cursorGlow.classList.remove("is-on"));
+  }
+
   // Custom Desktop Cursor Pill ("VIEW" / "PLAY")
   const cursor = document.getElementById("custom-cursor");
   if (cursor && window.matchMedia("(hover: hover) and (min-width: 901px)").matches) {
