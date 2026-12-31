@@ -631,4 +631,167 @@
       alert(isIOS ? I18N[lang].install_ios : I18N[lang].install_fallback);
     });
   }
+  // Continuous Curved 3D Arched Filmstrip Carousel for #work (matching drboda3.github.io)
+  (function initWorkArc() {
+    const viewport = document.getElementById("work-arc-viewport");
+    const track = document.getElementById("work-arc-track");
+    if (!viewport || !track) return;
+
+    const baseImgs = [
+      "assets/work/01.jpg",
+      "assets/work/02.jpg",
+      "assets/work/03.jpg",
+      "assets/work/04.jpg",
+      "assets/work/05.jpg",
+      "assets/work/06.jpg"
+    ];
+    // Repeat once seamlessly so 5+ full cards + edge peeks fill wide screens smoothly
+    const items = [...baseImgs, ...baseImgs];
+    const total = items.length;
+
+    track.innerHTML = items
+      .map(
+        (src, i) =>
+          `<button type="button" class="work-arc-card" data-src="${src}" aria-label="New Brand Work ${(i % 6) + 1}"><img src="${src}" alt="New Brand Work ${(i % 6) + 1}" loading="eager" draggable="false" /></button>`
+      )
+      .join("");
+
+    const cards = Array.from(track.querySelectorAll(".work-arc-card"));
+    let arcPos = 0;
+    let rafId = null;
+    let lastTime = 0;
+    let paused = false;
+    let resumeTimer = null;
+    let startX = null;
+    let lastX = null;
+    let moved = false;
+
+    const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
+
+    function layout() {
+      const mobile = isMobile();
+      const cardW = track.getBoundingClientRect().width || (mobile ? 220 : 275);
+      const gap = cardW * (mobile ? 0.06 : 0.05);
+      const stride = cardW + gap;
+
+      cards.forEach((card, idx) => {
+        let d = ((idx - arcPos) % total + total) % total;
+        if (d > total / 2) d -= total;
+
+        const abs = Math.abs(d);
+        const tx = d * stride;
+        const ty = d * d * (mobile ? 10 : 12) - (mobile ? 10 : 20);
+        const tz = -abs * (mobile ? 16 : 24) - d * d * (mobile ? 6 : 9);
+        const rotZ = d * (mobile ? 2.4 : 3.0);
+        const rotY = -d * (mobile ? 4.2 : 5.2);
+        const scale = Math.max(0.88, 1 - abs * 0.024);
+        const limit = mobile ? 2.6 : 3.8;
+        const opacity = abs > limit + 0.6 ? 0 : abs > limit ? Math.max(0, 1 - (abs - limit) / 0.6) : 1;
+
+        card.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+        card.style.zIndex = String(Math.round(200 - abs * 10));
+        card.style.opacity = String(opacity);
+        card.style.pointerEvents = opacity > 0.2 ? "auto" : "none";
+      });
+    }
+
+    function stop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (resumeTimer) {
+        clearTimeout(resumeTimer);
+        resumeTimer = null;
+      }
+    }
+
+    function start() {
+      stop();
+      if (paused || document.hidden) return;
+      lastTime = performance.now();
+      const tick = (now) => {
+        if (paused || document.hidden) {
+          rafId = null;
+          return;
+        }
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        arcPos = (arcPos + dt * 0.34) % total;
+        layout();
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function pauseBriefly(ms = 1600) {
+      paused = true;
+      stop();
+      resumeTimer = setTimeout(() => {
+        paused = false;
+        start();
+      }, ms);
+    }
+
+    viewport.addEventListener("pointerdown", (e) => {
+      startX = e.clientX;
+      lastX = e.clientX;
+      moved = false;
+      paused = true;
+      stop();
+      viewport.classList.add("is-dragging");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - lastX;
+      if (Math.abs(e.clientX - startX) > 6) moved = true;
+      lastX = e.clientX;
+      const cardW = track.getBoundingClientRect().width || 260;
+      arcPos = ((arcPos - dx / cardW) % total + total) % total;
+      layout();
+    });
+    window.addEventListener("pointerup", () => {
+      if (startX !== null) {
+        startX = null;
+        lastX = null;
+        viewport.classList.remove("is-dragging");
+        pauseBriefly(1600);
+      }
+    });
+    viewport.addEventListener("pointercancel", () => {
+      startX = null;
+      lastX = null;
+      viewport.classList.remove("is-dragging");
+      pauseBriefly(1600);
+    });
+
+    if (!isMobile()) {
+      viewport.addEventListener("pointerenter", () => {
+        paused = true;
+        stop();
+      });
+      viewport.addEventListener("pointerleave", () => {
+        if (startX === null) {
+          paused = false;
+          start();
+        }
+      });
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        if (moved) return;
+        openLightbox(card.dataset.src, baseImgs);
+      });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else if (!paused) start();
+    });
+    window.addEventListener("resize", layout);
+
+    layout();
+    start();
+  })();
 })();
