@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Bricolage+Grotesque:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=15" />
+  <link rel="stylesheet" href="css/style.css?v=16" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
@@ -79,8 +79,43 @@
   </div>
 
   <main id="top">
-    <!-- Asymmetric Kinetic Editorial Hero (No Cover Image!) -->
+    <!-- Asymmetric Kinetic Editorial Hero with Ambient Motion Background -->
     <section class="hero">
+      <div class="hero-motion-bg" aria-hidden="true">
+        <span class="hm-orb hm-orb-blue"></span>
+        <span class="hm-orb hm-orb-green"></span>
+        <span class="hm-orb hm-orb-teal"></span>
+        <div class="hm-grid"></div>
+        <svg class="hm-waves" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none">
+          <path class="hm-line hm-l1" d="M-40 310 C 180 220, 360 360, 580 260 C 800 160, 1020 290, 1240 150 C 1360 80, 1430 95, 1500 60" stroke="url(#nbGrad1)" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="hm-line hm-l2" d="M-40 360 C 200 290, 420 390, 660 300 C 900 210, 1100 320, 1320 200 C 1410 150, 1460 140, 1500 120" stroke="url(#nbGrad2)" stroke-width="2" stroke-linecap="round"/>
+          <path class="hm-area" d="M-40 310 C 180 220, 360 360, 580 260 C 800 160, 1020 290, 1240 150 C 1360 80, 1430 95, 1500 60 L1500 420 L-40 420 Z" fill="url(#nbFill)"/>
+          <circle class="hm-node" cx="580" cy="260" r="6" fill="#007ec6"/>
+          <circle class="hm-node n2" cx="1240" cy="150" r="7" fill="#00c853"/>
+          <defs>
+            <linearGradient id="nbGrad1" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#007ec6" stop-opacity="0"/>
+              <stop offset="35%" stop-color="#007ec6" stop-opacity="0.45"/>
+              <stop offset="75%" stop-color="#00c853" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#00c853" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="nbGrad2" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00c853" stop-opacity="0"/>
+              <stop offset="45%" stop-color="#00c853" stop-opacity="0.3"/>
+              <stop offset="85%" stop-color="#007ec6" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#007ec6" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="nbFill" x1="0" y1="80" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#007ec6" stop-opacity="0.08"/>
+              <stop offset="100%" stop-color="#00c853" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="hm-spark s1">✦</span>
+        <span class="hm-spark s2">✦</span>
+        <span class="hm-spark s3">○</span>
+        <span class="hm-spark s4">+</span>
+      </div>
       <div class="container">
         <div class="hero-top">
           <div class="hero-eyebrow">
